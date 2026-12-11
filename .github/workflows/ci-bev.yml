@@ -3,13 +3,29 @@ name: Bev CI
 on:
   pull_request:
     paths:
+      - .github/workflows/ci-bev.yml
       - apps/bev/**
+      - src/**
+      - scripts/**
+      - tests/**
+      - package.json
+      - prototypes/**
+      - tsconfig*.json
+      - vitest.config.ts
       - pnpm-lock.yaml
       - pnpm-workspace.yaml
   push:
     branches: [main]
     paths:
+      - .github/workflows/ci-bev.yml
       - apps/bev/**
+      - src/**
+      - scripts/**
+      - tests/**
+      - package.json
+      - prototypes/**
+      - tsconfig*.json
+      - vitest.config.ts
       - pnpm-lock.yaml
       - pnpm-workspace.yaml
 
@@ -26,5 +42,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm test
       - run: pnpm --filter @bev-dev/bev-desktop typecheck
       - run: pnpm --filter @bev-dev/bev-desktop build

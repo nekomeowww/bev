@@ -4,7 +4,7 @@ import type {
   FileIconThemeDocument,
   ResolveFileIconInput,
   ResolvedFileIcon,
-} from '../../../shared/file-icons'
+} from '../../../shared/file-icons.js'
 
 export function resolveFileIcon(
   document: FileIconThemeDocument,
@@ -117,17 +117,24 @@ function mergeAssociations(
 ): FileIconAssociations {
   if (!override)
     return base
-  return {
-    ...base,
-    ...override,
-    fileNames: mergeMap(base.fileNames, override.fileNames),
-    fileExtensions: mergeMap(base.fileExtensions, override.fileExtensions),
-    languageIds: mergeMap(base.languageIds, override.languageIds),
-    folderNames: mergeMap(base.folderNames, override.folderNames),
-    folderNamesExpanded: mergeMap(base.folderNamesExpanded, override.folderNamesExpanded),
-    rootFolderNames: mergeMap(base.rootFolderNames, override.rootFolderNames),
-    rootFolderNamesExpanded: mergeMap(base.rootFolderNamesExpanded, override.rootFolderNamesExpanded),
+  const associations = { ...base, ...override }
+  const mapKeys = [
+    'fileNames',
+    'fileExtensions',
+    'languageIds',
+    'folderNames',
+    'folderNamesExpanded',
+    'rootFolderNames',
+    'rootFolderNamesExpanded',
+  ] as const
+
+  for (const key of mapKeys) {
+    const merged = mergeMap(base[key], override[key])
+    if (merged)
+      associations[key] = merged
   }
+
+  return associations
 }
 
 function mergeMap(
