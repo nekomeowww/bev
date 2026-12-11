@@ -5,7 +5,7 @@ import {
   openPreviewTab,
   pinTab,
   restorePinnedTab,
-} from '../apps/bev/src/renderer/features/workspace/editorTabs'
+} from '../apps/bev/src/renderer/features/workspace/editorTabs.js'
 
 describe('editor tabs', () => {
   it('reuses one preview slot until the tab is pinned', () => {
